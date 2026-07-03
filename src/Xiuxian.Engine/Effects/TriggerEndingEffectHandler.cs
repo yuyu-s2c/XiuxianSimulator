@@ -9,7 +9,10 @@ namespace Xiuxian.Engine.Effects
 
         public void Apply(PlayerState state, EffectDefinition effect)
         {
-            var outcomeId = effect.Parameters["outcomeId"].ToString()!;
+            if (!effect.Parameters.TryGetValue("outcomeId", out var outcomeIdValue))
+                return;
+
+            var outcomeId = outcomeIdValue.ToString()!;
             state.ActiveOutcomeId = outcomeId;
         }
     }

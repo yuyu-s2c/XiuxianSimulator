@@ -14,7 +14,7 @@
             <StackPanel>
                 <TextBlock Text="{Binding Player.Name}" FontSize="20" Foreground="#eee" FontWeight="Bold" />
                 <TextBlock Text="{Binding Player.Age, StringFormat='年龄：{0}岁'}" Foreground="#aaa" Margin="0,8,0,0" />
-                <TextBlock Text="{Binding Player.CurrentRealm}" Foreground="#FFD700" Margin="0,4,0,0" />
+                <TextBlock Text="{Binding CurrentRealmName}" Foreground="#FFD700" Margin="0,4,0,0" />
                 <TextBlock Foreground="#aaa">
                     <TextBlock.Text>
                         <MultiBinding StringFormat="寿元：{0}/{1}">

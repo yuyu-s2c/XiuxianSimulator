@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using Xiuxian.Core.Models;
@@ -14,15 +15,17 @@ namespace Xiuxian.WPF.ViewModels
     {
         private readonly IGameSession _gameSession;
         private readonly IEventEngine _eventEngine;
+        private readonly IReadOnlyList<Realm> _realms;
         private GameState _state = new GameState();
         private GameEvent? _currentEvent;
         private bool _isSelectingFate = true;
         private ObservableCollection<Fate> _startingFates = new ObservableCollection<Fate>();
 
-        public MainViewModel(IGameSession gameSession, IEventEngine eventEngine)
+        public MainViewModel(IGameSession gameSession, IEventEngine eventEngine, IReadOnlyList<Realm> realms)
         {
             _gameSession = gameSession;
             _eventEngine = eventEngine;
+            _realms = realms;
             StartGameCommand = new RelayCommand(_ => StartNewGame());
             SelectOptionCommand = new RelayCommand(o => SelectOption(o as EventOption));
             SelectFateCommand = new RelayCommand(o => SelectFate(o as Fate));
@@ -70,6 +73,15 @@ namespace Xiuxian.WPF.ViewModels
             ? $"{_state.CurrentOutcome.Title}\n{_state.CurrentOutcome.Description}"
             : string.Empty;
 
+        public string CurrentRealmName
+        {
+            get
+            {
+                var realm = _realms.FirstOrDefault(r => r.Type == _state.Player.CurrentRealm);
+                return realm?.Name ?? _state.Player.CurrentRealm.ToString();
+            }
+        }
+
         public void StartNewGame()
         {
             var fates = _gameSession.RollStartingFates(3);
@@ -83,6 +95,7 @@ namespace Xiuxian.WPF.ViewModels
             LogEntries.Clear();
             OnPropertyChanged(nameof(IsGameOver));
             OnPropertyChanged(nameof(GameOverText));
+            OnPropertyChanged(nameof(CurrentRealmName));
             OnPropertyChanged(nameof(Player));
             OnPropertyChanged(nameof(State));
             CommandManager.InvalidateRequerySuggested();
@@ -99,6 +112,7 @@ namespace Xiuxian.WPF.ViewModels
             LogEntries.Add($"你选择了命格：{fate.Name}");
             OnPropertyChanged(nameof(Player));
             OnPropertyChanged(nameof(State));
+            OnPropertyChanged(nameof(CurrentRealmName));
             OnPropertyChanged(nameof(IsGameOver));
             CommandManager.InvalidateRequerySuggested();
         }
@@ -118,16 +132,23 @@ namespace Xiuxian.WPF.ViewModels
                 foreach (var option in options)
                     CurrentOptions.Add(option);
 
-                if (CurrentOptions.Count == 0 && evt.Options.Count > 0)
+                if (CurrentOptions.Count == 0)
                 {
-                    LogEntries.Add("事件无可用选项，默认选择第一项。");
-                    SelectOption(evt.Options[0]);
+                    LogEntries.Add("当前事件无可用选项。");
+                    CurrentEvent = null;
+                    OnPropertyChanged(nameof(Player));
+                    OnPropertyChanged(nameof(State));
+                    OnPropertyChanged(nameof(CurrentRealmName));
+                    OnPropertyChanged(nameof(IsGameOver));
+                    OnPropertyChanged(nameof(GameOverText));
+                    CommandManager.InvalidateRequerySuggested();
                     return;
                 }
             }
 
             OnPropertyChanged(nameof(Player));
             OnPropertyChanged(nameof(State));
+            OnPropertyChanged(nameof(CurrentRealmName));
             OnPropertyChanged(nameof(IsGameOver));
             OnPropertyChanged(nameof(GameOverText));
             CommandManager.InvalidateRequerySuggested();
@@ -148,6 +169,7 @@ namespace Xiuxian.WPF.ViewModels
 
             OnPropertyChanged(nameof(Player));
             OnPropertyChanged(nameof(State));
+            OnPropertyChanged(nameof(CurrentRealmName));
             OnPropertyChanged(nameof(IsGameOver));
             OnPropertyChanged(nameof(GameOverText));
             CommandManager.InvalidateRequerySuggested();

@@ -10,8 +10,15 @@ namespace Xiuxian.Engine.Effects
 
         public void Apply(PlayerState state, EffectDefinition effect)
         {
-            var attrName = effect.Parameters["attribute"].ToString()!;
-            var value = Convert.ToInt32(effect.Parameters["value"]);
+            if (!effect.Parameters.TryGetValue("attribute", out var attributeValue) ||
+                !effect.Parameters.TryGetValue("value", out var valueValue))
+            {
+                return;
+            }
+
+            var attrName = attributeValue.ToString()!;
+            if (!int.TryParse(valueValue.ToString(), out var value))
+                return;
 
             state.Attributes.ModifyAttribute(attrName, value);
             state.Attributes.Clamp();

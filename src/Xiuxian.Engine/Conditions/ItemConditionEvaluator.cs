@@ -9,7 +9,10 @@ namespace Xiuxian.Engine.Conditions
 
         public bool Evaluate(PlayerState state, ConditionDefinition condition)
         {
-            var itemId = condition.Parameters["itemId"].ToString()!;
+            if (!condition.Parameters.TryGetValue("itemId", out var itemIdValue))
+                return false;
+
+            var itemId = itemIdValue.ToString()!;
             return state.Inventory.Contains(itemId);
         }
     }

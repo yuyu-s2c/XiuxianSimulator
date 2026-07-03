@@ -50,6 +50,14 @@ namespace Xiuxian.Engine.Services
         public IReadOnlyList<Fate> RollStartingFates(int count)
         {
             var available = _fates.Where(f => !f.IsHidden).ToList();
+            if (available.Count == 0)
+            {
+                available = _fates.Take(Math.Max(1, count)).ToList();
+            }
+
+            if (available.Count == 0)
+                return new List<Fate>();
+
             if (available.Count <= count) return available;
 
             var result = new List<Fate>();
@@ -60,6 +68,10 @@ namespace Xiuxian.Engine.Services
                 result.Add(available[indices[idx]]);
                 indices.RemoveAt(idx);
             }
+
+            if (result.Count == 0)
+                result.Add(available[0]);
+
             return result;
         }
 
@@ -88,6 +100,7 @@ namespace Xiuxian.Engine.Services
             {
                 State.CurrentOutcome = outcome;
                 State.IsGameOver = true;
+                State.LastMonthlyResult.Event = null;
             }
 
             return evt;
@@ -101,6 +114,13 @@ namespace Xiuxian.Engine.Services
             var evt = State.LastMonthlyResult?.Event;
             if (evt == null)
                 throw new InvalidOperationException("No pending event to resolve.");
+
+            if (!evt.Options.Contains(option))
+                throw new InvalidOperationException("Selected option is not part of the current event.");
+
+            var availableOptions = _eventEngine.GetAvailableOptions(State.Player, evt);
+            if (!availableOptions.Contains(option))
+                throw new InvalidOperationException("Selected option is not currently available.");
 
             var result = _eventEngine.ApplyOption(State.Player, evt, option);
             State.LastMonthlyResult = result;

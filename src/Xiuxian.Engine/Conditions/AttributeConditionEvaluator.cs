@@ -10,9 +10,17 @@ namespace Xiuxian.Engine.Conditions
 
         public bool Evaluate(PlayerState state, ConditionDefinition condition)
         {
-            var attrName = condition.Parameters["attribute"].ToString()!;
-            var op = condition.Parameters["operator"].ToString()!;
-            var value = Convert.ToInt32(condition.Parameters["value"]);
+            if (!condition.Parameters.TryGetValue("attribute", out var attributeValue) ||
+                !condition.Parameters.TryGetValue("operator", out var operatorValue) ||
+                !condition.Parameters.TryGetValue("value", out var valueValue))
+            {
+                return false;
+            }
+
+            var attrName = attributeValue.ToString()!;
+            var op = operatorValue.ToString()!;
+            if (!int.TryParse(valueValue.ToString(), out var value))
+                return false;
 
             var current = state.Attributes.GetAttribute(attrName);
             return ComparisonHelper.Compare(current, op, value);

@@ -11,8 +11,15 @@ namespace Xiuxian.Engine.Conditions
 
         public bool Evaluate(PlayerState state, ConditionDefinition condition)
         {
-            var op = condition.Parameters["operator"].ToString()!;
-            var value = (RealmType)Enum.Parse(typeof(RealmType), condition.Parameters["value"].ToString()!, ignoreCase: true);
+            if (!condition.Parameters.TryGetValue("operator", out var operatorValue) ||
+                !condition.Parameters.TryGetValue("value", out var valueValue))
+            {
+                return false;
+            }
+
+            var op = operatorValue.ToString()!;
+            if (!Enum.TryParse<RealmType>(valueValue.ToString(), ignoreCase: true, out var value))
+                return false;
 
             return ComparisonHelper.Compare(state.CurrentRealm, op, value);
         }

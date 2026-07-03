@@ -9,7 +9,10 @@ namespace Xiuxian.Engine.Effects
 
         public void Apply(PlayerState state, EffectDefinition effect)
         {
-            var itemId = effect.Parameters["itemId"].ToString()!;
+            if (!effect.Parameters.TryGetValue("itemId", out var itemIdValue))
+                return;
+
+            var itemId = itemIdValue.ToString()!;
             if (!state.Inventory.Contains(itemId))
                 state.Inventory.Add(itemId);
         }

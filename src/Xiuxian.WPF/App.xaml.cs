@@ -17,13 +17,21 @@ namespace Xiuxian.WPF
 {
     public partial class App : Application
     {
-        private readonly ServiceProvider _serviceProvider;
+        private readonly ServiceProvider _serviceProvider = null!;
 
         public App()
         {
-            var services = new ServiceCollection();
-            ConfigureServices(services);
-            _serviceProvider = services.BuildServiceProvider();
+            try
+            {
+                var services = new ServiceCollection();
+                ConfigureServices(services);
+                _serviceProvider = services.BuildServiceProvider();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"应用程序初始化失败：{ex.Message}", "启动错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                Environment.Exit(1);
+            }
         }
 
         private static void ConfigureServices(IServiceCollection services)
@@ -40,6 +48,7 @@ namespace Xiuxian.WPF
             services.AddSingleton<IConditionEvaluator, RealmConditionEvaluator>();
             services.AddSingleton<IConditionEvaluator, ItemConditionEvaluator>();
             services.AddSingleton<IConditionEvaluator, LifespanConditionEvaluator>();
+            services.AddSingleton<IConditionEvaluator, ActiveOutcomeConditionEvaluator>();
 
             services.AddSingleton<IEffectHandler, ChangeAttributeEffectHandler>();
             services.AddSingleton<IEffectHandler, ChangeLifespanEffectHandler>();
@@ -60,19 +69,27 @@ namespace Xiuxian.WPF
 
         private void Application_Startup(object sender, StartupEventArgs e)
         {
-            var events = _serviceProvider.GetRequiredService<IReadOnlyList<GameEvent>>();
-            var realms = _serviceProvider.GetRequiredService<IReadOnlyList<Realm>>();
-            var fates = _serviceProvider.GetRequiredService<IReadOnlyList<Fate>>();
-            var outcomes = _serviceProvider.GetRequiredService<IReadOnlyList<Outcome>>();
-            var logger = _serviceProvider.GetRequiredService<ILogger<App>>();
-            var errors = ConfigurationValidator.ValidateAll(events, realms, fates, outcomes);
-            foreach (var error in errors)
+            try
             {
-                logger.LogWarning("Configuration validation: {Error}", error);
-            }
+                var events = _serviceProvider.GetRequiredService<IReadOnlyList<GameEvent>>();
+                var realms = _serviceProvider.GetRequiredService<IReadOnlyList<Realm>>();
+                var fates = _serviceProvider.GetRequiredService<IReadOnlyList<Fate>>();
+                var outcomes = _serviceProvider.GetRequiredService<IReadOnlyList<Outcome>>();
+                var logger = _serviceProvider.GetRequiredService<ILogger<App>>();
+                var errors = ConfigurationValidator.ValidateAll(events, realms, fates, outcomes);
+                foreach (var error in errors)
+                {
+                    logger.LogWarning("Configuration validation: {Error}", error);
+                }
 
-            var mainWindow = new MainWindow { DataContext = _serviceProvider.GetRequiredService<MainViewModel>() };
-            mainWindow.Show();
+                var mainWindow = new MainWindow { DataContext = _serviceProvider.GetRequiredService<MainViewModel>() };
+                mainWindow.Show();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"应用程序启动失败：{ex.Message}", "启动错误", MessageBoxButton.OK, MessageBoxImage.Error);
+                Shutdown();
+            }
         }
 
         protected override void OnExit(ExitEventArgs e)

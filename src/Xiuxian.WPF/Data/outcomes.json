@@ -22,7 +22,10 @@
       "id": "demon_path",
       "title": "堕入魔道",
       "description": "你放弃了正道，成为人见人怕的魔修。",
-      "priority": 100
+      "priority": 100,
+      "conditions": [
+        { "type": "activeOutcome", "parameters": { "outcomeId": "demon_path" } }
+      ]
     },
     {
       "id": "ascension",

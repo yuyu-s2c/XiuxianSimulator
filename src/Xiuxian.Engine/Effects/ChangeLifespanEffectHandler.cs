@@ -10,7 +10,12 @@ namespace Xiuxian.Engine.Effects
 
         public void Apply(PlayerState state, EffectDefinition effect)
         {
-            var value = Convert.ToInt32(effect.Parameters["value"]);
+            if (!effect.Parameters.TryGetValue("value", out var valueValue) ||
+                !int.TryParse(valueValue.ToString(), out var value))
+            {
+                return;
+            }
+
             state.MaxLifespan += value;
             state.CurrentLifespan += value;
 

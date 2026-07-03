@@ -9,7 +9,10 @@ namespace Xiuxian.Engine.Effects
 
         public void Apply(PlayerState state, EffectDefinition effect)
         {
-            var techniqueId = effect.Parameters["techniqueId"].ToString()!;
+            if (!effect.Parameters.TryGetValue("techniqueId", out var techniqueIdValue))
+                return;
+
+            var techniqueId = techniqueIdValue.ToString()!;
             if (!state.Techniques.Contains(techniqueId))
                 state.Techniques.Add(techniqueId);
         }
