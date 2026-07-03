@@ -1,0 +1,43 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Xiuxian.Core", "src\Xiuxian.Core\Xiuxian.Core.csproj", "{30FEEBC7-4BC3-4BD6-87CB-E26C2EB9A4C7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Xiuxian.Engine", "src\Xiuxian.Engine\Xiuxian.Engine.csproj", "{A6D5F16A-9B40-44A9-9EE4-E53B4AC32368}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Xiuxian.Data", "src\Xiuxian.Data\Xiuxian.Data.csproj", "{6FF87087-B4CF-49FE-9D40-8FE055D4CF8A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Xiuxian.WPF", "src\Xiuxian.WPF\Xiuxian.WPF.csproj", "{6B7D073B-44CB-42E7-A6AE-DF7646C71B6C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Xiuxian.Tests", "tests\Xiuxian.Tests\Xiuxian.Tests.csproj", "{91429EA0-CDC3-4EA0-A2E3-3A2FD3C81DF7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{30FEEBC7-4BC3-4BD6-87CB-E26C2EB9A4C7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{30FEEBC7-4BC3-4BD6-87CB-E26C2EB9A4C7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{30FEEBC7-4BC3-4BD6-87CB-E26C2EB9A4C7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{30FEEBC7-4BC3-4BD6-87CB-E26C2EB9A4C7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A6D5F16A-9B40-44A9-9EE4-E53B4AC32368}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A6D5F16A-9B40-44A9-9EE4-E53B4AC32368}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A6D5F16A-9B40-44A9-9EE4-E53B4AC32368}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A6D5F16A-9B40-44A9-9EE4-E53B4AC32368}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6FF87087-B4CF-49FE-9D40-8FE055D4CF8A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6FF87087-B4CF-49FE-9D40-8FE055D4CF8A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6FF87087-B4CF-49FE-9D40-8FE055D4CF8A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6FF87087-B4CF-49FE-9D40-8FE055D4CF8A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6B7D073B-44CB-42E7-A6AE-DF7646C71B6C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6B7D073B-44CB-42E7-A6AE-DF7646C71B6C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6B7D073B-44CB-42E7-A6AE-DF7646C71B6C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B7D073B-44CB-42E7-A6AE-DF7646C71B6C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{91429EA0-CDC3-4EA0-A2E3-3A2FD3C81DF7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{91429EA0-CDC3-4EA0-A2E3-3A2FD3C81DF7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{91429EA0-CDC3-4EA0-A2E3-3A2FD3C81DF7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{91429EA0-CDC3-4EA0-A2E3-3A2FD3C81DF7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
