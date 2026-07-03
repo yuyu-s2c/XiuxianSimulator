@@ -61,8 +61,11 @@ namespace Xiuxian.WPF
         private void Application_Startup(object sender, StartupEventArgs e)
         {
             var events = _serviceProvider.GetRequiredService<IReadOnlyList<GameEvent>>();
+            var realms = _serviceProvider.GetRequiredService<IReadOnlyList<Realm>>();
+            var fates = _serviceProvider.GetRequiredService<IReadOnlyList<Fate>>();
+            var outcomes = _serviceProvider.GetRequiredService<IReadOnlyList<Outcome>>();
             var logger = _serviceProvider.GetRequiredService<ILogger<App>>();
-            var errors = ConfigurationValidator.Validate(events);
+            var errors = ConfigurationValidator.ValidateAll(events, realms, fates, outcomes);
             foreach (var error in errors)
             {
                 logger.LogWarning("Configuration validation: {Error}", error);

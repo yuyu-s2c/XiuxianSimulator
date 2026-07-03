@@ -117,6 +117,13 @@ namespace Xiuxian.WPF.ViewModels
                 var options = _eventEngine.GetAvailableOptions(_state.Player, evt);
                 foreach (var option in options)
                     CurrentOptions.Add(option);
+
+                if (CurrentOptions.Count == 0 && evt.Options.Count > 0)
+                {
+                    LogEntries.Add("事件无可用选项，默认选择第一项。");
+                    SelectOption(evt.Options[0]);
+                    return;
+                }
             }
 
             OnPropertyChanged(nameof(Player));

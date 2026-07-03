@@ -33,6 +33,12 @@ namespace Xiuxian.Engine.Services
             if (candidates.Count == 0) return null;
 
             var totalWeight = candidates.Sum(e => e.Weight);
+            if (totalWeight <= 0)
+            {
+                _logger.LogWarning("All candidate events have zero weight; falling back to the last candidate.");
+                return candidates[candidates.Count - 1];
+            }
+
             var roll = _random.Next(totalWeight);
             GameEvent? selected = null;
             foreach (var candidate in candidates)
