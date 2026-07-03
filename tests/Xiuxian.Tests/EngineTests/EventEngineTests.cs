@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Microsoft.Extensions.Logging.Abstractions;
 using Xiuxian.Core.Models;
 using Xiuxian.Engine.Conditions;
 using Xiuxian.Engine.Effects;
@@ -14,6 +15,7 @@ namespace Xiuxian.Tests.EngineTests
         {
             return new EventEngine(
                 random ?? new RandomService(42),
+                NullLogger<EventEngine>.Instance,
                 new List<IConditionEvaluator>
                 {
                     new AttributeConditionEvaluator(),

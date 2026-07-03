@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Microsoft.Extensions.Logging.Abstractions;
 using Xiuxian.Core.Enums;
 using Xiuxian.Core.Models;
 using Xiuxian.Engine.Conditions;
@@ -34,10 +35,10 @@ namespace Xiuxian.Tests.EngineTests
                 new TriggerEndingEffectHandler()
             };
 
-            var eventEngine = new EventEngine(random, evaluators, effectHandlers);
+            var eventEngine = new EventEngine(random, NullLogger<EventEngine>.Instance, evaluators, effectHandlers);
             var cultivation = new CultivationService(realms);
             var breakthrough = new BreakthroughService(realms, random);
-            var outcomeChecker = new OutcomeChecker(outcomes ?? new List<Outcome>(), evaluators);
+            var outcomeChecker = new OutcomeChecker(outcomes ?? new List<Outcome>(), NullLogger<OutcomeChecker>.Instance, evaluators);
 
             return new GameSession(
                 events ?? new List<GameEvent>

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Microsoft.Extensions.Logging.Abstractions;
 using Xiuxian.Core.Enums;
 using Xiuxian.Core.Models;
 using Xiuxian.Engine.Conditions;
@@ -11,7 +12,7 @@ namespace Xiuxian.Tests.EngineTests
     public class OutcomeCheckerTests
     {
         private static OutcomeChecker CreateChecker(IReadOnlyList<Outcome> outcomes) =>
-            new OutcomeChecker(outcomes, new List<IConditionEvaluator>
+            new OutcomeChecker(outcomes, NullLogger<OutcomeChecker>.Instance, new List<IConditionEvaluator>
             {
                 new AttributeConditionEvaluator(),
                 new RealmConditionEvaluator(),

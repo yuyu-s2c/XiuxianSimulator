@@ -6,6 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Xiuxian.Core.Models;
 using Xiuxian.Data.Repositories;
+using Xiuxian.Data.Validation;
 using Xiuxian.Engine.Conditions;
 using Xiuxian.Engine.Effects;
 using Xiuxian.Engine.Interfaces;
@@ -59,8 +60,22 @@ namespace Xiuxian.WPF
 
         private void Application_Startup(object sender, StartupEventArgs e)
         {
+            var events = _serviceProvider.GetRequiredService<IReadOnlyList<GameEvent>>();
+            var logger = _serviceProvider.GetRequiredService<ILogger<App>>();
+            var errors = ConfigurationValidator.Validate(events);
+            foreach (var error in errors)
+            {
+                logger.LogWarning("Configuration validation: {Error}", error);
+            }
+
             var mainWindow = new MainWindow { DataContext = _serviceProvider.GetRequiredService<MainViewModel>() };
             mainWindow.Show();
+        }
+
+        protected override void OnExit(ExitEventArgs e)
+        {
+            _serviceProvider?.Dispose();
+            base.OnExit(e);
         }
     }
 }

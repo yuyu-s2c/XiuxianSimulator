@@ -113,7 +113,9 @@ namespace Xiuxian.Engine.Services
             if (evt == null) return State.LastMonthlyResult!;
 
             var options = _eventEngine.GetAvailableOptions(State.Player, evt);
-            var option = options.Count > 0 ? options[_random.Next(options.Count)] : evt.Options[0];
+            if (options.Count == 0) return State.LastMonthlyResult!;
+
+            var option = options[_random.Next(options.Count)];
             return ResolveOption(option);
         }
 

@@ -27,6 +27,8 @@ namespace Xiuxian.WPF.ViewModels
             SelectOptionCommand = new RelayCommand(o => SelectOption(o as EventOption));
             SelectFateCommand = new RelayCommand(o => SelectFate(o as Fate));
             NextMonthCommand = new RelayCommand(_ => AdvanceMonth(), _ => !IsGameOver && !IsSelectingFate && !HasPendingEvent);
+
+            StartNewGame();
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;

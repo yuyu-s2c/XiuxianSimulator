@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Microsoft.Extensions.Logging;
 using Xiuxian.Core.Models;
 using Xiuxian.Engine.Interfaces;
 using Xiuxian.Engine.Models;
@@ -10,15 +11,18 @@ namespace Xiuxian.Engine.Services
     public sealed class EventEngine : IEventEngine
     {
         private readonly IRandomService _random;
+        private readonly ILogger<EventEngine> _logger;
         private readonly IReadOnlyDictionary<string, IConditionEvaluator> _conditionEvaluators;
         private readonly IReadOnlyDictionary<string, IEffectHandler> _effectHandlers;
 
         public EventEngine(
             IRandomService random,
+            ILogger<EventEngine> logger,
             IEnumerable<IConditionEvaluator> conditionEvaluators,
             IEnumerable<IEffectHandler> effectHandlers)
         {
             _random = random;
+            _logger = logger;
             _conditionEvaluators = conditionEvaluators.ToDictionary(c => c.ConditionType);
             _effectHandlers = effectHandlers.ToDictionary(e => e.EffectType);
         }
@@ -72,7 +76,10 @@ namespace Xiuxian.Engine.Services
             foreach (var condition in conditions)
             {
                 if (!_conditionEvaluators.TryGetValue(condition.Type, out var evaluator))
+                {
+                    _logger.LogWarning("Unknown condition type '{ConditionType}' encountered; treating as not matched.", condition.Type);
                     return false;
+                }
                 if (!evaluator.Evaluate(state, condition))
                     return false;
             }
@@ -83,6 +90,7 @@ namespace Xiuxian.Engine.Services
         {
             if (!_effectHandlers.TryGetValue(effect.Type, out var handler))
             {
+                _logger.LogWarning("Unknown effect type '{EffectType}' encountered; skipping.", effect.Type);
                 result.AppliedEffects.Add(new AppliedEffect
                 {
                     EffectType = effect.Type,
