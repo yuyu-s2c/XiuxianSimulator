@@ -82,7 +82,6 @@ namespace Xiuxian.Engine.Services
                 throw new InvalidOperationException("Game is already over.");
 
             // 1. 回合与寿元
-            State.Turn += 1;
             State.Player.CurrentLifespan -= 1;
 
             // 2. 自动修炼
@@ -93,7 +92,7 @@ namespace Xiuxian.Engine.Services
 
             // 4. 选择事件
             var evt = _eventEngine.SelectEvent(State.Player, _events);
-            State.LastMonthlyResult = new MonthlyResult { Year = State.Turn, Event = evt };
+            State.LastMonthlyResult = new MonthlyResult { Age = State.Player.Age, Event = evt };
 
             // 5. 结局检查（ PrepareEvent 阶段也可能因寿元耗尽等触发结局）
             var outcome = _outcomeChecker.CheckOutcome(State.Player);
@@ -103,6 +102,11 @@ namespace Xiuxian.Engine.Services
                 State.IsGameOver = true;
                 State.LastMonthlyResult.Event = null;
             }
+
+            // 6. 推进回合与年龄（每 12 个月增长一岁）
+            State.Turn += 1;
+            if ((State.Turn - 1) % 12 == 0)
+                State.Player.Age += 1;
 
             return evt;
         }

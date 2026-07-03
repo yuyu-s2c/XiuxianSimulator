@@ -1,4 +1,4 @@
-using System;
+using Microsoft.Extensions.Logging;
 using Xiuxian.Core.Models;
 using Xiuxian.Engine.Interfaces;
 
@@ -6,6 +6,13 @@ namespace Xiuxian.Engine.Conditions
 {
     public sealed class AttributeConditionEvaluator : IConditionEvaluator
     {
+        private readonly ILogger<AttributeConditionEvaluator> _logger;
+
+        public AttributeConditionEvaluator(ILogger<AttributeConditionEvaluator> logger)
+        {
+            _logger = logger;
+        }
+
         public string ConditionType => "attribute";
 
         public bool Evaluate(PlayerState state, ConditionDefinition condition)
@@ -21,6 +28,12 @@ namespace Xiuxian.Engine.Conditions
             var op = operatorValue.ToString()!;
             if (!int.TryParse(valueValue.ToString(), out var value))
                 return false;
+
+            if (!state.Attributes.IsKnownAttribute(attrName))
+            {
+                _logger.LogWarning("Unknown attribute name '{AttributeName}' in condition; treating as not matched.", attrName);
+                return false;
+            }
 
             var current = state.Attributes.GetAttribute(attrName);
             return ComparisonHelper.Compare(current, op, value);

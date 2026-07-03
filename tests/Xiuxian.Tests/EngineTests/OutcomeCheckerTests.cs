@@ -14,7 +14,7 @@ namespace Xiuxian.Tests.EngineTests
         private static OutcomeChecker CreateChecker(IReadOnlyList<Outcome> outcomes) =>
             new OutcomeChecker(outcomes, NullLogger<OutcomeChecker>.Instance, new List<IConditionEvaluator>
             {
-                new AttributeConditionEvaluator(),
+                new AttributeConditionEvaluator(NullLogger<AttributeConditionEvaluator>.Instance),
                 new RealmConditionEvaluator(),
                 new LifespanConditionEvaluator()
             });

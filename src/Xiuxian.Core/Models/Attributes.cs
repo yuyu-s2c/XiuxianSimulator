@@ -24,7 +24,7 @@ namespace Xiuxian.Core.Models
                 "merit" => Merit,
                 "demon" => Demon,
                 "health" => Health,
-                _ => throw new ArgumentException($"Unknown attribute name '{name}'.", nameof(name))
+                _ => 0
             };
         }
 
@@ -39,8 +39,23 @@ namespace Xiuxian.Core.Models
                 case "merit": Merit += delta; break;
                 case "demon": Demon += delta; break;
                 case "health": Health += delta; break;
-                default: throw new ArgumentException($"Unknown attribute name '{name}'.", nameof(name));
+                default: return;
             }
+        }
+
+        public bool IsKnownAttribute(string name)
+        {
+            return name.ToLowerInvariant() switch
+            {
+                "comprehension" => true,
+                "rootbone" => true,
+                "luck" => true,
+                "chance" => true,
+                "merit" => true,
+                "demon" => true,
+                "health" => true,
+                _ => false
+            };
         }
 
         public Attributes Clone()

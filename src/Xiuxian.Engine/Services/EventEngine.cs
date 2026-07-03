@@ -58,7 +58,7 @@ namespace Xiuxian.Engine.Services
         {
             var result = new MonthlyResult
             {
-                Year = state.Age,
+                Age = state.Age,
                 Event = gameEvent,
                 SelectedOption = option
             };

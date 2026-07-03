@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging.Abstractions;
 using Xiuxian.Core.Models;
 using Xiuxian.Engine.Effects;
 using Xiuxian.Engine.Interfaces;
@@ -11,7 +12,7 @@ namespace Xiuxian.Tests.EngineTests
         public void ChangeAttribute_ShouldIncreaseAttribute()
         {
             var state = new PlayerState { Attributes = new Attributes { Comprehension = 5 } };
-            var handler = new ChangeAttributeEffectHandler();
+            var handler = new ChangeAttributeEffectHandler(NullLogger<ChangeAttributeEffectHandler>.Instance);
             var effect = new EffectDefinition
             {
                 Type = "changeAttribute",

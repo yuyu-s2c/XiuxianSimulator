@@ -18,7 +18,7 @@ namespace Xiuxian.Tests.EngineTests
         [Fact]
         public void TryBreakthrough_WhenCultivationNotEnough_ShouldFail()
         {
-            var random = new RandomService(42);
+            var random = new FakeRandomService(0);
             var service = new BreakthroughService(GetRealms(), random);
             var state = new PlayerState { Cultivation = 50 };
 
@@ -29,9 +29,9 @@ namespace Xiuxian.Tests.EngineTests
         }
 
         [Fact]
-        public void TryBreakthrough_WhenRollSucceeds_ShouldAdvanceRealm()
+        public void TryBreakthrough_WhenRollBelowChance_ShouldAdvanceRealm()
         {
-            var random = new RandomService(0);
+            var random = new FakeRandomService(94);
             var service = new BreakthroughService(GetRealms(), random);
             var state = new PlayerState
             {
@@ -43,6 +43,39 @@ namespace Xiuxian.Tests.EngineTests
 
             Assert.True(result);
             Assert.Equal(RealmType.Foundation, state.CurrentRealm);
+        }
+
+        [Fact]
+        public void TryBreakthrough_WhenRollAtOrAboveChance_ShouldFail()
+        {
+            var random = new FakeRandomService(95);
+            var service = new BreakthroughService(GetRealms(), random);
+            var state = new PlayerState
+            {
+                Cultivation = 100,
+                Attributes = new Attributes { Comprehension = 100, Luck = 100, Merit = 100 }
+            };
+
+            var result = service.TryBreakthrough(state);
+
+            Assert.False(result);
+            Assert.Equal(RealmType.QiRefining, state.CurrentRealm);
+        }
+
+        private sealed class FakeRandomService : IRandomService
+        {
+            private readonly int _value;
+
+            public FakeRandomService(int value)
+            {
+                _value = value;
+            }
+
+            public int Next(int minValue, int maxValue) => _value;
+
+            public int Next(int maxValue) => _value;
+
+            public double NextDouble() => _value;
         }
     }
 }

@@ -25,10 +25,10 @@ namespace Xiuxian.Tests.EngineTests
             };
 
             var random = new RandomService(seed ?? 42);
-            var evaluators = new List<IConditionEvaluator> { new AttributeConditionEvaluator(), new RealmConditionEvaluator(), new LifespanConditionEvaluator() };
+            var evaluators = new List<IConditionEvaluator> { new AttributeConditionEvaluator(NullLogger<AttributeConditionEvaluator>.Instance), new RealmConditionEvaluator(), new LifespanConditionEvaluator() };
             var effectHandlers = new List<IEffectHandler>
             {
-                new ChangeAttributeEffectHandler(),
+                new ChangeAttributeEffectHandler(NullLogger<ChangeAttributeEffectHandler>.Instance),
                 new ChangeLifespanEffectHandler(),
                 new AddItemEffectHandler(),
                 new GainTechniqueEffectHandler(),

@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging.Abstractions;
 using Xiuxian.Core.Enums;
 using Xiuxian.Core.Models;
 using Xiuxian.Engine.Conditions;
@@ -11,7 +12,7 @@ namespace Xiuxian.Tests.EngineTests
         public void AttributeCondition_GreaterOrEqual_ShouldMatch()
         {
             var state = new PlayerState { Attributes = new Attributes { Comprehension = 10 } };
-            var eval = new AttributeConditionEvaluator();
+            var eval = new AttributeConditionEvaluator(NullLogger<AttributeConditionEvaluator>.Instance);
             var condition = new ConditionDefinition
             {
                 Type = "attribute",

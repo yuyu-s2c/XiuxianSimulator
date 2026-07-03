@@ -18,14 +18,14 @@ namespace Xiuxian.Tests.EngineTests
                 NullLogger<EventEngine>.Instance,
                 new List<IConditionEvaluator>
                 {
-                    new AttributeConditionEvaluator(),
+                    new AttributeConditionEvaluator(NullLogger<AttributeConditionEvaluator>.Instance),
                     new RealmConditionEvaluator(),
                     new ItemConditionEvaluator(),
                     new LifespanConditionEvaluator()
                 },
                 new List<IEffectHandler>
                 {
-                    new ChangeAttributeEffectHandler(),
+                    new ChangeAttributeEffectHandler(NullLogger<ChangeAttributeEffectHandler>.Instance),
                     new ChangeLifespanEffectHandler(),
                     new AddItemEffectHandler(),
                     new GainTechniqueEffectHandler(),

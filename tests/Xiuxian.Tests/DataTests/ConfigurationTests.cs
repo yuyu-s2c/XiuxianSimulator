@@ -11,7 +11,9 @@ namespace Xiuxian.Tests.DataTests
         public void GameEventRepository_ShouldLoadEventsFromJson()
         {
             var path = Path.GetTempFileName();
-            File.WriteAllText(path, @"{
+            try
+            {
+                File.WriteAllText(path, @"{
                 ""events"": [
                     {
                         ""id"": ""test_event"",
@@ -28,11 +30,14 @@ namespace Xiuxian.Tests.DataTests
                 ]
             }", Encoding.UTF8);
 
-            var repo = new GameEventRepository(path);
-            Assert.Single(repo.GetAll());
-            Assert.Equal("test_event", repo.GetAll()[0].Id);
-
-            File.Delete(path);
+                var repo = new GameEventRepository(path);
+                Assert.Single(repo.GetAll());
+                Assert.Equal("test_event", repo.GetAll()[0].Id);
+            }
+            finally
+            {
+                File.Delete(path);
+            }
         }
     }
 }

@@ -70,6 +70,7 @@ namespace Xiuxian.WPF
 
         private void Application_Startup(object sender, StartupEventArgs e)
         {
+            base.OnStartup(e);
             try
             {
                 var events = _serviceProvider.GetRequiredService<IReadOnlyList<GameEvent>>();
