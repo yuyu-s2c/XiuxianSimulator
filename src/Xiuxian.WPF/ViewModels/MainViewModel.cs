@@ -83,6 +83,7 @@ namespace Xiuxian.WPF.ViewModels
             OnPropertyChanged(nameof(GameOverText));
             OnPropertyChanged(nameof(Player));
             OnPropertyChanged(nameof(State));
+            CommandManager.InvalidateRequerySuggested();
         }
 
         public void SelectFate(Fate? fate)
@@ -97,6 +98,7 @@ namespace Xiuxian.WPF.ViewModels
             OnPropertyChanged(nameof(Player));
             OnPropertyChanged(nameof(State));
             OnPropertyChanged(nameof(IsGameOver));
+            CommandManager.InvalidateRequerySuggested();
         }
 
         public void AdvanceMonth()
@@ -119,6 +121,7 @@ namespace Xiuxian.WPF.ViewModels
             OnPropertyChanged(nameof(State));
             OnPropertyChanged(nameof(IsGameOver));
             OnPropertyChanged(nameof(GameOverText));
+            CommandManager.InvalidateRequerySuggested();
         }
 
         public void SelectOption(EventOption? option)
@@ -138,6 +141,7 @@ namespace Xiuxian.WPF.ViewModels
             OnPropertyChanged(nameof(State));
             OnPropertyChanged(nameof(IsGameOver));
             OnPropertyChanged(nameof(GameOverText));
+            CommandManager.InvalidateRequerySuggested();
         }
 
         private void OnPropertyChanged([CallerMemberName] string propertyName = "") =>

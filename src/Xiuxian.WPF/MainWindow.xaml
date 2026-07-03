@@ -14,8 +14,15 @@
             <StackPanel>
                 <TextBlock Text="{Binding Player.Name}" FontSize="20" Foreground="#eee" FontWeight="Bold" />
                 <TextBlock Text="{Binding Player.Age, StringFormat='年龄：{0}岁'}" Foreground="#aaa" Margin="0,8,0,0" />
-                <TextBlock Text="{Binding Player.CurrentRealm}" Foreground="#gold" Margin="0,4,0,0" />
-                <TextBlock Text="{Binding Player.CurrentLifespan, StringFormat='寿元：{0}/{1}'}" Foreground="#aaa" />
+                <TextBlock Text="{Binding Player.CurrentRealm}" Foreground="#FFD700" Margin="0,4,0,0" />
+                <TextBlock Foreground="#aaa">
+                    <TextBlock.Text>
+                        <MultiBinding StringFormat="寿元：{0}/{1}">
+                            <Binding Path="Player.CurrentLifespan" />
+                            <Binding Path="Player.MaxLifespan" />
+                        </MultiBinding>
+                    </TextBlock.Text>
+                </TextBlock>
 
                 <TextBlock Text="属性" FontSize="16" Foreground="#eee" Margin="0,24,0,8" />
                 <TextBlock Text="{Binding Player.Attributes.Comprehension, StringFormat='悟性：{0}'}" Foreground="#ccc" />
@@ -52,13 +59,16 @@
                     <TextBlock Text="{Binding CurrentEvent.Description}" FontSize="16" Foreground="#ccc" TextWrapping="Wrap" Margin="0,16,0,0" />
                 </StackPanel>
 
-                <ItemsControl Grid.Row="2" ItemsSource="{Binding CurrentOptions}" Margin="0,24,0,0">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Button Content="{Binding Text}" Command="{Binding DataContext.SelectOptionCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" Margin="0,8,0,0" Padding="12,8" />
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+                <StackPanel Grid.Row="2" Margin="0,24,0,0">
+                    <ItemsControl ItemsSource="{Binding CurrentOptions}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Content="{Binding Text}" Command="{Binding DataContext.SelectOptionCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" Margin="0,8,0,0" Padding="12,8" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Button Content="下一个月" Command="{Binding NextMonthCommand}" Margin="0,16,0,0" Padding="12,8" />
+                </StackPanel>
             </Grid>
         </Border>
 
