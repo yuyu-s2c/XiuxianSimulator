@@ -31,7 +31,7 @@ namespace Xiuxian.Engine.Services
             }
 
             return _outcomes
-                .Where(o => MatchesConditions(state, o.Conditions))
+                .Where(o => o.Conditions.Count > 0 && MatchesConditions(state, o.Conditions))
                 .OrderByDescending(o => o.Priority)
                 .FirstOrDefault();
         }

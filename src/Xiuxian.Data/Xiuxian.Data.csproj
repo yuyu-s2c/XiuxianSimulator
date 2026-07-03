@@ -8,7 +8,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Xiuxian.Core\Xiuxian.Core.csproj" />
-    <ProjectReference Include="..\Xiuxian.Engine\Xiuxian.Engine.csproj" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
   </ItemGroup>
 </Project>

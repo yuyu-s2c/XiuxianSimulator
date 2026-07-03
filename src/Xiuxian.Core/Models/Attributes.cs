@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace Xiuxian.Core.Models
@@ -23,7 +24,7 @@ namespace Xiuxian.Core.Models
                 "merit" => Merit,
                 "demon" => Demon,
                 "health" => Health,
-                _ => 0
+                _ => throw new ArgumentException($"Unknown attribute name '{name}'.", nameof(name))
             };
         }
 
@@ -38,6 +39,7 @@ namespace Xiuxian.Core.Models
                 case "merit": Merit += delta; break;
                 case "demon": Demon += delta; break;
                 case "health": Health += delta; break;
+                default: throw new ArgumentException($"Unknown attribute name '{name}'.", nameof(name));
             }
         }
 

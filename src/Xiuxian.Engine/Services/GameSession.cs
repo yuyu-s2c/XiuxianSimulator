@@ -81,6 +81,15 @@ namespace Xiuxian.Engine.Services
             // 4. 选择事件
             var evt = _eventEngine.SelectEvent(State.Player, _events);
             State.LastMonthlyResult = new MonthlyResult { Year = State.Player.Age, Event = evt };
+
+            // 5. 结局检查（ PrepareEvent 阶段也可能因寿元耗尽等触发结局）
+            var outcome = _outcomeChecker.CheckOutcome(State.Player);
+            if (outcome != null)
+            {
+                State.CurrentOutcome = outcome;
+                State.IsGameOver = true;
+            }
+
             return evt;
         }
 
