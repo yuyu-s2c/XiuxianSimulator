@@ -41,6 +41,7 @@ namespace Xiuxian.Engine.Services
         public void StartGame(Fate selectedFate)
         {
             State.Player = new PlayerState();
+            State.Turn = 1;
             ApplyFateModifiers(selectedFate);
             State.IsGameOver = false;
             State.CurrentOutcome = null;
@@ -80,8 +81,8 @@ namespace Xiuxian.Engine.Services
             if (State.IsGameOver)
                 throw new InvalidOperationException("Game is already over.");
 
-            // 1. 年龄与寿元
-            State.Player.Age += 1;
+            // 1. 回合与寿元
+            State.Turn += 1;
             State.Player.CurrentLifespan -= 1;
 
             // 2. 自动修炼
@@ -92,7 +93,7 @@ namespace Xiuxian.Engine.Services
 
             // 4. 选择事件
             var evt = _eventEngine.SelectEvent(State.Player, _events);
-            State.LastMonthlyResult = new MonthlyResult { Year = State.Player.Age, Event = evt };
+            State.LastMonthlyResult = new MonthlyResult { Year = State.Turn, Event = evt };
 
             // 5. 结局检查（ PrepareEvent 阶段也可能因寿元耗尽等触发结局）
             var outcome = _outcomeChecker.CheckOutcome(State.Player);
@@ -150,6 +151,8 @@ namespace Xiuxian.Engine.Services
 
         private void ApplyFateModifiers(Fate fate)
         {
+            State.Player.SelectedFate = fate;
+
             State.Player.Attributes.Comprehension += fate.AttributeModifiers.Comprehension;
             State.Player.Attributes.RootBone += fate.AttributeModifiers.RootBone;
             State.Player.Attributes.Luck += fate.AttributeModifiers.Luck;
@@ -159,7 +162,7 @@ namespace Xiuxian.Engine.Services
             State.Player.Attributes.Health += fate.AttributeModifiers.Health;
             State.Player.Attributes.Clamp();
 
-            State.Player.MaxLifespan += fate.AttributeModifiers.Health / 2;
+            State.Player.MaxLifespan += fate.LifespanModifier + fate.AttributeModifiers.Health / 2;
             if (State.Player.MaxLifespan < 1) State.Player.MaxLifespan = 1;
             State.Player.CurrentLifespan = State.Player.MaxLifespan;
         }

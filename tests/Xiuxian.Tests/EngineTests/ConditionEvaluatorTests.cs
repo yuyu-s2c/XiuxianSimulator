@@ -96,5 +96,39 @@ namespace Xiuxian.Tests.EngineTests
 
             Assert.False(eval.Evaluate(state, condition));
         }
+
+        [Fact]
+        public void ActiveOutcomeCondition_WhenOutcomeIdMatches_ShouldReturnTrue()
+        {
+            var state = new PlayerState { ActiveOutcomeId = "forced_ending" };
+            var eval = new ActiveOutcomeConditionEvaluator();
+            var condition = new ConditionDefinition
+            {
+                Type = "activeOutcome",
+                Parameters = new System.Collections.Generic.Dictionary<string, object>
+                {
+                    ["outcomeId"] = "forced_ending"
+                }
+            };
+
+            Assert.True(eval.Evaluate(state, condition));
+        }
+
+        [Fact]
+        public void ActiveOutcomeCondition_WhenOutcomeIdMismatch_ShouldReturnFalse()
+        {
+            var state = new PlayerState { ActiveOutcomeId = "other_ending" };
+            var eval = new ActiveOutcomeConditionEvaluator();
+            var condition = new ConditionDefinition
+            {
+                Type = "activeOutcome",
+                Parameters = new System.Collections.Generic.Dictionary<string, object>
+                {
+                    ["outcomeId"] = "forced_ending"
+                }
+            };
+
+            Assert.False(eval.Evaluate(state, condition));
+        }
     }
 }

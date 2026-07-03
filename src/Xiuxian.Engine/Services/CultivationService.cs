@@ -33,9 +33,14 @@ namespace Xiuxian.Engine.Services
             var baseGain = state.Attributes.RootBone + state.Attributes.Comprehension / 2;
             if (baseGain < 1) baseGain = 1;
 
+            var currentRealm = GetRealm(state.CurrentRealm);
+            var realmMultiplier = currentRealm?.CultivationMultiplier ?? 1.0;
+
             var techniqueBonus = 1 + state.Techniques.Count * 0.1;
 
-            return (int)(baseGain * techniqueBonus);
+            var fateModifier = state.SelectedFate?.CultivationSpeedModifier ?? 1.0;
+
+            return (int)(baseGain * realmMultiplier * techniqueBonus * fateModifier);
         }
 
         private Realm? GetRealm(Core.Enums.RealmType type) => _realms.FirstOrDefault(r => r.Type == type);

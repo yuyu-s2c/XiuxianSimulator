@@ -5,7 +5,6 @@ namespace Xiuxian.Engine.Models
 {
     public sealed class MonthlyResult
     {
-        public int Month { get; set; }
         public int Year { get; set; }
         public GameEvent? Event { get; set; }
         public EventOption? SelectedOption { get; set; }

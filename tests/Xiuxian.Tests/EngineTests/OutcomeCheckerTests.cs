@@ -20,7 +20,7 @@ namespace Xiuxian.Tests.EngineTests
             });
 
         [Fact]
-        public void CheckOutcome_WhenLifespanDepleted_ShouldReturnDeathOutcome()
+        public void CheckOutcome_WhenHealthDepleted_ShouldReturnDeathOutcome()
         {
             var outcomes = new List<Outcome>
             {

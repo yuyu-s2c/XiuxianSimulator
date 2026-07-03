@@ -1,11 +1,11 @@
 {
   "realms": [
-    { "type": "QiRefining", "name": "炼气", "requiredCultivation": 100, "lifespanBonus": 0, "breakthroughBaseChance": 40 },
-    { "type": "Foundation", "name": "筑基", "requiredCultivation": 300, "lifespanBonus": 30, "breakthroughBaseChance": 35 },
-    { "type": "GoldenCore", "name": "金丹", "requiredCultivation": 800, "lifespanBonus": 80, "breakthroughBaseChance": 30 },
-    { "type": "NascentSoul", "name": "元婴", "requiredCultivation": 2000, "lifespanBonus": 150, "breakthroughBaseChance": 25 },
-    { "type": "SpiritSevering", "name": "化神", "requiredCultivation": 5000, "lifespanBonus": 300, "breakthroughBaseChance": 20 },
-    { "type": "Tribulation", "name": "渡劫", "requiredCultivation": 12000, "lifespanBonus": 500, "breakthroughBaseChance": 15 },
-    { "type": "Ascension", "name": "飞升", "requiredCultivation": 0, "lifespanBonus": 0, "breakthroughBaseChance": 0 }
+    { "type": "QiRefining", "name": "炼气", "requiredCultivation": 100, "lifespanBonus": 0, "breakthroughBaseChance": 40, "cultivationMultiplier": 1.0 },
+    { "type": "Foundation", "name": "筑基", "requiredCultivation": 300, "lifespanBonus": 30, "breakthroughBaseChance": 35, "cultivationMultiplier": 1.1 },
+    { "type": "GoldenCore", "name": "金丹", "requiredCultivation": 800, "lifespanBonus": 80, "breakthroughBaseChance": 30, "cultivationMultiplier": 1.2 },
+    { "type": "NascentSoul", "name": "元婴", "requiredCultivation": 2000, "lifespanBonus": 150, "breakthroughBaseChance": 25, "cultivationMultiplier": 1.3 },
+    { "type": "SpiritSevering", "name": "化神", "requiredCultivation": 5000, "lifespanBonus": 300, "breakthroughBaseChance": 20, "cultivationMultiplier": 1.4 },
+    { "type": "Tribulation", "name": "渡劫", "requiredCultivation": 12000, "lifespanBonus": 500, "breakthroughBaseChance": 15, "cultivationMultiplier": 1.6 },
+    { "type": "Ascension", "name": "飞升", "requiredCultivation": 0, "lifespanBonus": 0, "breakthroughBaseChance": 0, "cultivationMultiplier": 1.0 }
   ]
 }

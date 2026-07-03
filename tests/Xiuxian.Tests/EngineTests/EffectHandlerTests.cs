@@ -1,5 +1,6 @@
 using Xiuxian.Core.Models;
 using Xiuxian.Engine.Effects;
+using Xiuxian.Engine.Interfaces;
 using Xunit;
 
 namespace Xiuxian.Tests.EngineTests
@@ -134,6 +135,35 @@ namespace Xiuxian.Tests.EngineTests
 
             handler.Apply(state, effect);
             Assert.Single(state.Techniques, technique => technique == "fireball");
+        }
+
+        [Fact]
+        public void TryBreakthrough_ShouldDelegateToBreakthroughService()
+        {
+            var state = new PlayerState();
+            var fakeService = new FakeBreakthroughService();
+            var handler = new TryBreakthroughEffectHandler(fakeService);
+            var effect = new EffectDefinition { Type = "tryBreakthrough" };
+
+            handler.Apply(state, effect);
+
+            Assert.True(fakeService.WasCalled);
+            Assert.Same(state, fakeService.CalledWithState);
+        }
+
+        private sealed class FakeBreakthroughService : IBreakthroughService
+        {
+            public bool WasCalled { get; private set; }
+            public PlayerState? CalledWithState { get; private set; }
+
+            public bool TryBreakthrough(PlayerState state)
+            {
+                WasCalled = true;
+                CalledWithState = state;
+                return true;
+            }
+
+            public int CalculateBreakthroughChance(PlayerState state) => 0;
         }
     }
 }

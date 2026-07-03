@@ -92,14 +92,14 @@ namespace Xiuxian.Tests.EngineTests
         }
 
         [Fact]
-        public void PrepareEvent_ShouldAgePlayerAndReduceLifespan()
+        public void PrepareEvent_ShouldAdvanceTurnAndReduceLifespan()
         {
             var session = CreateSession();
             session.StartGame(new Fate());
 
             session.PrepareEvent();
 
-            Assert.Equal(17, session.State.Player.Age);
+            Assert.Equal(2, session.State.Turn);
             Assert.Equal(79, session.State.Player.CurrentLifespan);
         }
 

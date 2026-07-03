@@ -15,6 +15,7 @@ namespace Xiuxian.Core.Models
         public List<string> Techniques { get; set; } = new List<string>();
         public List<string> Inventory { get; set; } = new List<string>();
         public string? ActiveOutcomeId { get; set; }
+        public Fate? SelectedFate { get; set; }
 
         public PlayerState Clone()
         {
@@ -29,7 +30,8 @@ namespace Xiuxian.Core.Models
                 Attributes = Attributes.Clone(),
                 Techniques = new List<string>(Techniques),
                 Inventory = new List<string>(Inventory),
-                ActiveOutcomeId = ActiveOutcomeId
+                ActiveOutcomeId = ActiveOutcomeId,
+                SelectedFate = SelectedFate
             };
         }
     }

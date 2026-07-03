@@ -52,9 +52,9 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <TextBlock Grid.Row="0" Text="{Binding Player.Age, StringFormat='第 {0} 年'}" FontSize="18" Foreground="#aaa" HorizontalAlignment="Center" />
+                <TextBlock Grid.Row="0" Text="{Binding State.Turn, StringFormat='第 {0} 月'}" FontSize="18" Foreground="#aaa" HorizontalAlignment="Center" />
 
-                <StackPanel Grid.Row="1" VerticalAlignment="Center">
+                <StackPanel Grid.Row="1" VerticalAlignment="Center" Visibility="{Binding IsGameOver, Converter={StaticResource InvertBooleanToVisibilityConverter}}">
                     <TextBlock Text="{Binding CurrentEvent.Title}" FontSize="28" Foreground="#eee" FontWeight="Bold" HorizontalAlignment="Center" />
                     <TextBlock Text="{Binding CurrentEvent.Description}" FontSize="16" Foreground="#ccc" TextWrapping="Wrap" Margin="0,16,0,0" />
                 </StackPanel>
@@ -78,7 +78,7 @@
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
-                    <Button Content="下一个月" Command="{Binding NextMonthCommand}" Margin="0,16,0,0" Padding="12,8" />
+                    <Button Content="下一个月" Command="{Binding NextMonthCommand}" Margin="0,16,0,0" Padding="12,8" Visibility="{Binding HasPendingEvent, Converter={StaticResource InvertBooleanToVisibilityConverter}}" />
                 </StackPanel>
             </Grid>
         </Border>
