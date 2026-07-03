@@ -1,9 +1,0 @@
-D:\.BoredWorkspace003\src\Xiuxian.Core\bin\Debug\net48\Xiuxian.Core.dll
-D:\.BoredWorkspace003\src\Xiuxian.Core\bin\Debug\net48\Xiuxian.Core.pdb
-D:\.BoredWorkspace003\src\Xiuxian.Core\obj\Debug\net48\Xiuxian.Core.csproj.AssemblyReference.cache
-D:\.BoredWorkspace003\src\Xiuxian.Core\obj\Debug\net48\Xiuxian.Core.GeneratedMSBuildEditorConfig.editorconfig
-D:\.BoredWorkspace003\src\Xiuxian.Core\obj\Debug\net48\Xiuxian.Core.AssemblyInfoInputs.cache
-D:\.BoredWorkspace003\src\Xiuxian.Core\obj\Debug\net48\Xiuxian.Core.AssemblyInfo.cs
-D:\.BoredWorkspace003\src\Xiuxian.Core\obj\Debug\net48\Xiuxian.Core.csproj.CoreCompileInputs.cache
-D:\.BoredWorkspace003\src\Xiuxian.Core\obj\Debug\net48\Xiuxian.Core.dll
-D:\.BoredWorkspace003\src\Xiuxian.Core\obj\Debug\net48\Xiuxian.Core.pdb
