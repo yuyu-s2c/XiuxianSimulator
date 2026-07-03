@@ -50,12 +50,10 @@ namespace Xiuxian.Engine.Services
 
         public IReadOnlyList<Fate> RollStartingFates(int count)
         {
-            var available = _fates.Where(f => !f.IsHidden).ToList();
-            if (available.Count == 0)
-            {
-                available = _fates.Take(Math.Max(1, count)).ToList();
-            }
+            if (count <= 0)
+                return new List<Fate>();
 
+            var available = _fates.Where(f => !f.IsHidden).ToList();
             if (available.Count == 0)
                 return new List<Fate>();
 
@@ -70,9 +68,6 @@ namespace Xiuxian.Engine.Services
                 indices.RemoveAt(idx);
             }
 
-            if (result.Count == 0)
-                result.Add(available[0]);
-
             return result;
         }
 
@@ -81,7 +76,9 @@ namespace Xiuxian.Engine.Services
             if (State.IsGameOver)
                 throw new InvalidOperationException("Game is already over.");
 
-            // 1. 回合与寿元
+            // 1. 推进回合、年龄与寿元（每回合等于一个月）
+            State.Turn += 1;
+            State.Player.Age += 1;
             State.Player.CurrentLifespan -= 1;
 
             // 2. 自动修炼
@@ -102,11 +99,6 @@ namespace Xiuxian.Engine.Services
                 State.IsGameOver = true;
                 State.LastMonthlyResult.Event = null;
             }
-
-            // 6. 推进回合与年龄（每 12 个月增长一岁）
-            State.Turn += 1;
-            if ((State.Turn - 1) % 12 == 0)
-                State.Player.Age += 1;
 
             return evt;
         }

@@ -21,7 +21,7 @@ namespace Xiuxian.Engine.Conditions
             if (!Enum.TryParse<RealmType>(valueValue.ToString(), ignoreCase: true, out var value))
                 return false;
 
-            return ComparisonHelper.Compare(state.CurrentRealm, op, value);
+            return ComparisonHelper.Compare((int)state.CurrentRealm, op, (int)value);
         }
     }
 }

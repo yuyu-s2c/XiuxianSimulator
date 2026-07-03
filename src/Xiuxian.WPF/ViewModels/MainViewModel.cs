@@ -93,12 +93,8 @@ namespace Xiuxian.WPF.ViewModels
             CurrentEvent = null;
             CurrentOptions.Clear();
             LogEntries.Clear();
-            OnPropertyChanged(nameof(IsGameOver));
-            OnPropertyChanged(nameof(GameOverText));
+            NotifyStateChanged();
             OnPropertyChanged(nameof(CurrentRealmName));
-            OnPropertyChanged(nameof(Player));
-            OnPropertyChanged(nameof(State));
-            CommandManager.InvalidateRequerySuggested();
         }
 
         public void SelectFate(Fate? fate)
@@ -110,11 +106,8 @@ namespace Xiuxian.WPF.ViewModels
             CurrentEvent = null;
             CurrentOptions.Clear();
             LogEntries.Add($"你选择了命格：{fate.Name}");
-            OnPropertyChanged(nameof(Player));
-            OnPropertyChanged(nameof(State));
+            NotifyStateChanged();
             OnPropertyChanged(nameof(CurrentRealmName));
-            OnPropertyChanged(nameof(IsGameOver));
-            CommandManager.InvalidateRequerySuggested();
         }
 
         public void AdvanceMonth()
@@ -128,12 +121,8 @@ namespace Xiuxian.WPF.ViewModels
             {
                 CurrentEvent = null;
                 CurrentOptions.Clear();
-                OnPropertyChanged(nameof(Player));
-                OnPropertyChanged(nameof(State));
+                NotifyStateChanged();
                 OnPropertyChanged(nameof(CurrentRealmName));
-                OnPropertyChanged(nameof(IsGameOver));
-                OnPropertyChanged(nameof(GameOverText));
-                CommandManager.InvalidateRequerySuggested();
                 return;
             }
 
@@ -149,22 +138,14 @@ namespace Xiuxian.WPF.ViewModels
                 {
                     LogEntries.Add("当前事件无可用选项。");
                     CurrentEvent = null;
-                    OnPropertyChanged(nameof(Player));
-                    OnPropertyChanged(nameof(State));
+                    NotifyStateChanged();
                     OnPropertyChanged(nameof(CurrentRealmName));
-                    OnPropertyChanged(nameof(IsGameOver));
-                    OnPropertyChanged(nameof(GameOverText));
-                    CommandManager.InvalidateRequerySuggested();
                     return;
                 }
             }
 
-            OnPropertyChanged(nameof(Player));
-            OnPropertyChanged(nameof(State));
+            NotifyStateChanged();
             OnPropertyChanged(nameof(CurrentRealmName));
-            OnPropertyChanged(nameof(IsGameOver));
-            OnPropertyChanged(nameof(GameOverText));
-            CommandManager.InvalidateRequerySuggested();
         }
 
         public void SelectOption(EventOption? option)
@@ -180,9 +161,14 @@ namespace Xiuxian.WPF.ViewModels
             CurrentEvent = null;
             CurrentOptions.Clear();
 
+            NotifyStateChanged();
+            OnPropertyChanged(nameof(CurrentRealmName));
+        }
+
+        private void NotifyStateChanged()
+        {
             OnPropertyChanged(nameof(Player));
             OnPropertyChanged(nameof(State));
-            OnPropertyChanged(nameof(CurrentRealmName));
             OnPropertyChanged(nameof(IsGameOver));
             OnPropertyChanged(nameof(GameOverText));
             CommandManager.InvalidateRequerySuggested();

@@ -4,7 +4,7 @@ namespace Xiuxian.Engine.Conditions
 {
     internal static class ComparisonHelper
     {
-        public static bool Compare<T>(T current, string op, T value) where T : IComparable
+        public static bool Compare<T>(T current, string op, T value) where T : IComparable<T>
         {
             return op switch
             {
