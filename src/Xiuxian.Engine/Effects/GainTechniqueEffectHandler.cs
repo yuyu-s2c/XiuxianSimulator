@@ -12,7 +12,10 @@ namespace Xiuxian.Engine.Effects
             if (!effect.Parameters.TryGetValue("techniqueId", out var techniqueIdValue))
                 return;
 
-            var techniqueId = techniqueIdValue.ToString()!;
+            var techniqueId = techniqueIdValue?.ToString();
+            if (techniqueId == null)
+                return;
+
             if (!state.Techniques.Contains(techniqueId))
                 state.Techniques.Add(techniqueId);
         }

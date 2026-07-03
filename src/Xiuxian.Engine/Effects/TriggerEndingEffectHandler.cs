@@ -12,7 +12,10 @@ namespace Xiuxian.Engine.Effects
             if (!effect.Parameters.TryGetValue("outcomeId", out var outcomeIdValue))
                 return;
 
-            var outcomeId = outcomeIdValue.ToString()!;
+            var outcomeId = outcomeIdValue?.ToString();
+            if (outcomeId == null)
+                return;
+
             state.ActiveOutcomeId = outcomeId;
         }
     }

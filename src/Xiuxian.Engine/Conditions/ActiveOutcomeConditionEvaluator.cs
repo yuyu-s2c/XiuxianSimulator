@@ -12,7 +12,10 @@ namespace Xiuxian.Engine.Conditions
             if (!condition.Parameters.TryGetValue("outcomeId", out var outcomeIdValue))
                 return false;
 
-            var outcomeId = outcomeIdValue.ToString();
+            var outcomeId = outcomeIdValue?.ToString();
+            if (outcomeId == null)
+                return false;
+
             return state.ActiveOutcomeId == outcomeId;
         }
     }

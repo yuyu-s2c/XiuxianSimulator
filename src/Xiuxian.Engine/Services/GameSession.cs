@@ -139,7 +139,7 @@ namespace Xiuxian.Engine.Services
         public MonthlyResult AdvanceMonthForAi()
         {
             var evt = PrepareEvent();
-            if (evt == null) return State.LastMonthlyResult!;
+            if (evt == null || State.IsGameOver) return State.LastMonthlyResult!;
 
             var options = _eventEngine.GetAvailableOptions(State.Player, evt);
             if (options.Count == 0) return State.LastMonthlyResult!;

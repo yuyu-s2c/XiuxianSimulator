@@ -16,8 +16,8 @@ namespace Xiuxian.Engine.Effects
                 return;
             }
 
-            var attrName = attributeValue.ToString()!;
-            if (!int.TryParse(valueValue.ToString(), out var value))
+            var attrName = attributeValue?.ToString();
+            if (attrName == null || !int.TryParse(valueValue?.ToString(), out var value))
                 return;
 
             state.Attributes.ModifyAttribute(attrName, value);

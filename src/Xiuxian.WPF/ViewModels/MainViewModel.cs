@@ -124,6 +124,19 @@ namespace Xiuxian.WPF.ViewModels
             var evt = _gameSession.PrepareEvent();
             _state = _gameSession.State;
 
+            if (_state.IsGameOver)
+            {
+                CurrentEvent = null;
+                CurrentOptions.Clear();
+                OnPropertyChanged(nameof(Player));
+                OnPropertyChanged(nameof(State));
+                OnPropertyChanged(nameof(CurrentRealmName));
+                OnPropertyChanged(nameof(IsGameOver));
+                OnPropertyChanged(nameof(GameOverText));
+                CommandManager.InvalidateRequerySuggested();
+                return;
+            }
+
             CurrentEvent = evt;
             CurrentOptions.Clear();
             if (evt != null)

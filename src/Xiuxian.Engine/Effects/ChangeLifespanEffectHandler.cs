@@ -11,7 +11,7 @@ namespace Xiuxian.Engine.Effects
         public void Apply(PlayerState state, EffectDefinition effect)
         {
             if (!effect.Parameters.TryGetValue("value", out var valueValue) ||
-                !int.TryParse(valueValue.ToString(), out var value))
+                !int.TryParse(valueValue?.ToString(), out var value))
             {
                 return;
             }

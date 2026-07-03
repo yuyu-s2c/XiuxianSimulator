@@ -12,7 +12,10 @@ namespace Xiuxian.Engine.Effects
             if (!effect.Parameters.TryGetValue("itemId", out var itemIdValue))
                 return;
 
-            var itemId = itemIdValue.ToString()!;
+            var itemId = itemIdValue?.ToString();
+            if (itemId == null)
+                return;
+
             if (!state.Inventory.Contains(itemId))
                 state.Inventory.Add(itemId);
         }

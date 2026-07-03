@@ -23,6 +23,7 @@ namespace Xiuxian.WPF
         {
             try
             {
+                InitializeComponent();
                 var services = new ServiceCollection();
                 ConfigureServices(services);
                 _serviceProvider = services.BuildServiceProvider();
