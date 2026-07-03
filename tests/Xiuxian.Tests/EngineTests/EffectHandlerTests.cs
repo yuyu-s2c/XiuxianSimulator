@@ -26,6 +26,24 @@ namespace Xiuxian.Tests.EngineTests
         }
 
         [Fact]
+        public void TriggerEnding_ShouldSetOutcomeId()
+        {
+            var state = new PlayerState();
+            var handler = new TriggerEndingEffectHandler();
+            var effect = new EffectDefinition
+            {
+                Type = "triggerEnding",
+                Parameters = new System.Collections.Generic.Dictionary<string, object>
+                {
+                    ["outcomeId"] = "ascension"
+                }
+            };
+
+            handler.Apply(state, effect);
+            Assert.Equal("ascension", state.ActiveOutcomeId);
+        }
+
+        [Fact]
         public void ChangeLifespan_ShouldIncreaseBothLifespans()
         {
             var state = new PlayerState { MaxLifespan = 80, CurrentLifespan = 80 };

@@ -45,6 +45,24 @@ namespace Xiuxian.Tests.EngineTests
         }
 
         [Fact]
+        public void LifespanCondition_ShouldMatchCurrentLifespan()
+        {
+            var state = new PlayerState { CurrentLifespan = 0 };
+            var eval = new LifespanConditionEvaluator();
+            var condition = new ConditionDefinition
+            {
+                Type = "lifespan",
+                Parameters = new System.Collections.Generic.Dictionary<string, object>
+                {
+                    ["operator"] = "<=",
+                    ["value"] = 0
+                }
+            };
+
+            Assert.True(eval.Evaluate(state, condition));
+        }
+
+        [Fact]
         public void ItemCondition_WhenItemPresent_ShouldReturnTrue()
         {
             var state = new PlayerState();
