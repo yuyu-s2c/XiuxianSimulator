@@ -1,0 +1,122 @@
+{
+  "events": [
+    {
+      "id": "daily_cultivation",
+      "title": "日常修炼",
+      "description": "你找了一处灵气充裕之地，开始打坐修炼。",
+      "weight": 30,
+      "options": [
+        {
+          "text": "专心致志",
+          "effects": [
+            { "type": "changeAttribute", "parameters": { "attribute": "comprehension", "value": 1 } }
+          ]
+        },
+        {
+          "text": "兼修体魄",
+          "effects": [
+            { "type": "changeAttribute", "parameters": { "attribute": "rootBone", "value": 1 } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mountain_herb",
+      "title": "山中采药",
+      "description": "你在后山发现了一株灵草。",
+      "weight": 15,
+      "options": [
+        {
+          "text": "直接服用",
+          "effects": [
+            { "type": "changeAttribute", "parameters": { "attribute": "health", "value": 5 } }
+          ]
+        },
+        {
+          "text": "卖给坊市",
+          "effects": [
+            { "type": "changeAttribute", "parameters": { "attribute": "luck", "value": 1 } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ancient_cave",
+      "title": "古修洞府",
+      "description": "你偶然发现一处古修洞府，阵法残破。",
+      "weight": 8,
+      "conditions": [
+        { "type": "attribute", "parameters": { "attribute": "chance", "operator": ">=", "value": 5 } }
+      ],
+      "options": [
+        {
+          "text": "强行破阵",
+          "conditions": [
+            { "type": "attribute", "parameters": { "attribute": "rootBone", "operator": ">=", "value": 15 } }
+          ],
+          "effects": [
+            { "type": "changeAttribute", "parameters": { "attribute": "health", "value": -10 } },
+            { "type": "addItem", "parameters": { "itemId": "ancient_sword" } }
+          ]
+        },
+        {
+          "text": "感悟阵纹",
+          "effects": [
+            { "type": "changeAttribute", "parameters": { "attribute": "comprehension", "value": 3 } }
+          ]
+        },
+        {
+          "text": "转身离开",
+          "effects": [
+            { "type": "changeAttribute", "parameters": { "attribute": "merit", "value": 1 } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "demon_temptation",
+      "title": "心魔诱惑",
+      "description": "修炼时心魔丛生，一个声音许诺你无穷力量。",
+      "weight": 10,
+      "options": [
+        {
+          "text": "接纳心魔",
+          "effects": [
+            { "type": "changeAttribute", "parameters": { "attribute": "demon", "value": 15 } },
+            { "type": "changeAttribute", "parameters": { "attribute": "comprehension", "value": 5 } }
+          ]
+        },
+        {
+          "text": "坚守道心",
+          "effects": [
+            { "type": "changeAttribute", "parameters": { "attribute": "merit", "value": 5 } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fallen_martial_uncle",
+      "title": "魔修长老",
+      "description": "一位堕入魔道的长老向你伸出手，邀请你加入魔门。",
+      "weight": 5,
+      "conditions": [
+        { "type": "attribute", "parameters": { "attribute": "demon", "operator": ">=", "value": 30 } }
+      ],
+      "options": [
+        {
+          "text": "拜入魔门",
+          "effects": [
+            { "type": "triggerEnding", "parameters": { "outcomeId": "demon_path" } }
+          ]
+        },
+        {
+          "text": "拒绝并战",
+          "effects": [
+            { "type": "changeAttribute", "parameters": { "attribute": "health", "value": -15 } },
+            { "type": "changeAttribute", "parameters": { "attribute": "merit", "value": 10 } }
+          ]
+        }
+      ]
+    }
+  ]
+}

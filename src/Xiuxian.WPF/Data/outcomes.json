@@ -1,0 +1,37 @@
+{
+  "outcomes": [
+    {
+      "id": "lifespan_exhausted",
+      "title": "寿终正寝",
+      "description": "你未能突破大限，魂归天地。",
+      "priority": 1,
+      "conditions": [
+        { "type": "lifespan", "parameters": { "operator": "<=", "value": 0 } }
+      ]
+    },
+    {
+      "id": "death",
+      "title": "道陨",
+      "description": "你身受重伤，无法继续修行。",
+      "priority": 2,
+      "conditions": [
+        { "type": "attribute", "parameters": { "attribute": "health", "operator": "<=", "value": 0 } }
+      ]
+    },
+    {
+      "id": "demon_path",
+      "title": "堕入魔道",
+      "description": "你放弃了正道，成为人见人怕的魔修。",
+      "priority": 100
+    },
+    {
+      "id": "ascension",
+      "title": "飞升成仙",
+      "description": "你历经千辛万苦，终于渡劫飞升，位列仙班。",
+      "priority": 200,
+      "conditions": [
+        { "type": "realm", "parameters": { "operator": "==", "value": "Ascension" } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "fates": [
+    {
+      "id": "heavenly_root",
+      "name": "天灵根",
+      "description": "天生根骨奇佳，修炼速度远超常人。",
+      "attributeModifiers": { "rootBone": 20, "health": 10 },
+      "isHidden": false
+    },
+    {
+      "id": "waste_counterattack",
+      "name": "废柴逆袭",
+      "description": "资质平平，但悟性逐年增长，大器晚成。",
+      "attributeModifiers": { "rootBone": -5, "comprehension": -5, "health": -5 },
+      "isHidden": false
+    },
+    {
+      "id": "short_lived_genius",
+      "name": "短命天才",
+      "description": "悟性极高，但寿元短暂，必须抓紧时间突破。",
+      "attributeModifiers": { "comprehension": 30, "health": -20 },
+      "isHidden": false
+    },
+    {
+      "id": "demon_seed",
+      "name": "魔种",
+      "description": "体内封印着魔性，容易堕入魔道。",
+      "attributeModifiers": { "demon": 30, "merit": -10 },
+      "isHidden": true
+    }
+  ]
+}
