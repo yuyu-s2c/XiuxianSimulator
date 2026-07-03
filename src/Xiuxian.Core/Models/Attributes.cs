@@ -12,6 +12,35 @@ namespace Xiuxian.Core.Models
         public int Demon { get; set; }
         public int Health { get; set; }
 
+        public int GetAttribute(string name)
+        {
+            return name.ToLowerInvariant() switch
+            {
+                "comprehension" => Comprehension,
+                "rootbone" => RootBone,
+                "luck" => Luck,
+                "chance" => Chance,
+                "merit" => Merit,
+                "demon" => Demon,
+                "health" => Health,
+                _ => 0
+            };
+        }
+
+        public void ModifyAttribute(string name, int delta)
+        {
+            switch (name.ToLowerInvariant())
+            {
+                case "comprehension": Comprehension += delta; break;
+                case "rootbone": RootBone += delta; break;
+                case "luck": Luck += delta; break;
+                case "chance": Chance += delta; break;
+                case "merit": Merit += delta; break;
+                case "demon": Demon += delta; break;
+                case "health": Health += delta; break;
+            }
+        }
+
         public Attributes Clone()
         {
             return new Attributes

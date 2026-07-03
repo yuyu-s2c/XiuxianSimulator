@@ -14,16 +14,7 @@ namespace Xiuxian.Engine.Conditions
             var op = condition.Parameters["operator"].ToString()!;
             var value = (RealmType)Enum.Parse(typeof(RealmType), condition.Parameters["value"].ToString()!, ignoreCase: true);
 
-            return op switch
-            {
-                ">=" => state.CurrentRealm >= value,
-                ">" => state.CurrentRealm > value,
-                "<=" => state.CurrentRealm <= value,
-                "<" => state.CurrentRealm < value,
-                "==" => state.CurrentRealm == value,
-                "!=" => state.CurrentRealm != value,
-                _ => false
-            };
+            return ComparisonHelper.Compare(state.CurrentRealm, op, value);
         }
     }
 }

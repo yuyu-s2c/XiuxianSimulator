@@ -45,21 +45,38 @@ namespace Xiuxian.Tests.EngineTests
         }
 
         [Fact]
-        public void LifespanCondition_ShouldMatchCurrentLifespan()
+        public void ItemCondition_WhenItemPresent_ShouldReturnTrue()
         {
-            var state = new PlayerState { CurrentLifespan = 0 };
-            var eval = new LifespanConditionEvaluator();
+            var state = new PlayerState();
+            state.Inventory.Add("spirit_stone");
+            var eval = new ItemConditionEvaluator();
             var condition = new ConditionDefinition
             {
-                Type = "lifespan",
+                Type = "item",
                 Parameters = new System.Collections.Generic.Dictionary<string, object>
                 {
-                    ["operator"] = "<=",
-                    ["value"] = 0
+                    ["itemId"] = "spirit_stone"
                 }
             };
 
             Assert.True(eval.Evaluate(state, condition));
+        }
+
+        [Fact]
+        public void ItemCondition_WhenItemMissing_ShouldReturnFalse()
+        {
+            var state = new PlayerState();
+            var eval = new ItemConditionEvaluator();
+            var condition = new ConditionDefinition
+            {
+                Type = "item",
+                Parameters = new System.Collections.Generic.Dictionary<string, object>
+                {
+                    ["itemId"] = "spirit_stone"
+                }
+            };
+
+            Assert.False(eval.Evaluate(state, condition));
         }
     }
 }

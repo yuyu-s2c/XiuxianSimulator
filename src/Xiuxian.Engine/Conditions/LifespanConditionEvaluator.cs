@@ -13,16 +13,7 @@ namespace Xiuxian.Engine.Conditions
             var op = condition.Parameters["operator"].ToString()!;
             var value = Convert.ToInt32(condition.Parameters["value"]);
 
-            return op switch
-            {
-                ">=" => state.CurrentLifespan >= value,
-                ">" => state.CurrentLifespan > value,
-                "<=" => state.CurrentLifespan <= value,
-                "<" => state.CurrentLifespan < value,
-                "==" => state.CurrentLifespan == value,
-                "!=" => state.CurrentLifespan != value,
-                _ => false
-            };
+            return ComparisonHelper.Compare(state.CurrentLifespan, op, value);
         }
     }
 }

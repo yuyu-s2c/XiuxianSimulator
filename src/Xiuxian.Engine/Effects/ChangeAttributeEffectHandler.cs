@@ -13,17 +13,7 @@ namespace Xiuxian.Engine.Effects
             var attrName = effect.Parameters["attribute"].ToString()!;
             var value = Convert.ToInt32(effect.Parameters["value"]);
 
-            switch (attrName.ToLowerInvariant())
-            {
-                case "comprehension": state.Attributes.Comprehension += value; break;
-                case "rootbone": state.Attributes.RootBone += value; break;
-                case "luck": state.Attributes.Luck += value; break;
-                case "chance": state.Attributes.Chance += value; break;
-                case "merit": state.Attributes.Merit += value; break;
-                case "demon": state.Attributes.Demon += value; break;
-                case "health": state.Attributes.Health += value; break;
-            }
-
+            state.Attributes.ModifyAttribute(attrName, value);
             state.Attributes.Clamp();
         }
     }

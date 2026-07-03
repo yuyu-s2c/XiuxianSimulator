@@ -14,32 +14,8 @@ namespace Xiuxian.Engine.Conditions
             var op = condition.Parameters["operator"].ToString()!;
             var value = Convert.ToInt32(condition.Parameters["value"]);
 
-            var current = GetAttributeValue(state, attrName);
-            return op switch
-            {
-                ">=" => current >= value,
-                ">" => current > value,
-                "<=" => current <= value,
-                "<" => current < value,
-                "==" => current == value,
-                "!=" => current != value,
-                _ => false
-            };
-        }
-
-        private static int GetAttributeValue(PlayerState state, string name)
-        {
-            return name.ToLowerInvariant() switch
-            {
-                "comprehension" => state.Attributes.Comprehension,
-                "rootbone" => state.Attributes.RootBone,
-                "luck" => state.Attributes.Luck,
-                "chance" => state.Attributes.Chance,
-                "merit" => state.Attributes.Merit,
-                "demon" => state.Attributes.Demon,
-                "health" => state.Attributes.Health,
-                _ => 0
-            };
+            var current = state.Attributes.GetAttribute(attrName);
+            return ComparisonHelper.Compare(current, op, value);
         }
     }
 }
