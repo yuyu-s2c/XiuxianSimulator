@@ -3,6 +3,104 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="修仙人生模拟器" Height="800" Width="1200">
     <Grid>
-        <TextBlock Text="修仙人生模拟器" FontSize="32" HorizontalAlignment="Center" VerticalAlignment="Center" />
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="250" />
+        </Grid.ColumnDefinitions>
+
+        <!-- 左侧面板 -->
+        <Border Grid.Column="0" Background="#1a1a2e" Padding="16">
+            <StackPanel>
+                <TextBlock Text="{Binding Player.Name}" FontSize="20" Foreground="#eee" FontWeight="Bold" />
+                <TextBlock Text="{Binding Player.Age, StringFormat='年龄：{0}岁'}" Foreground="#aaa" Margin="0,8,0,0" />
+                <TextBlock Text="{Binding Player.CurrentRealm}" Foreground="#gold" Margin="0,4,0,0" />
+                <TextBlock Text="{Binding Player.CurrentLifespan, StringFormat='寿元：{0}/{1}'}" Foreground="#aaa" />
+
+                <TextBlock Text="属性" FontSize="16" Foreground="#eee" Margin="0,24,0,8" />
+                <TextBlock Text="{Binding Player.Attributes.Comprehension, StringFormat='悟性：{0}'}" Foreground="#ccc" />
+                <TextBlock Text="{Binding Player.Attributes.RootBone, StringFormat='根骨：{0}'}" Foreground="#ccc" />
+                <TextBlock Text="{Binding Player.Attributes.Luck, StringFormat='气运：{0}'}" Foreground="#ccc" />
+                <TextBlock Text="{Binding Player.Attributes.Chance, StringFormat='机缘：{0}'}" Foreground="#ccc" />
+                <TextBlock Text="{Binding Player.Attributes.Merit, StringFormat='功德：{0}'}" Foreground="#ccc" />
+                <TextBlock Text="{Binding Player.Attributes.Demon, StringFormat='魔性：{0}'}" Foreground="#ccc" />
+
+                <TextBlock Text="功法" FontSize="16" Foreground="#eee" Margin="0,24,0,8" />
+                <ItemsControl ItemsSource="{Binding Player.Techniques}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" Foreground="#ccc" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+
+        <!-- 中间事件舞台 -->
+        <Border Grid.Column="1" Background="#16213e" Padding="24">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="{Binding Player.Age, StringFormat='第 {0} 年'}" FontSize="18" Foreground="#aaa" HorizontalAlignment="Center" />
+
+                <StackPanel Grid.Row="1" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding CurrentEvent.Title}" FontSize="28" Foreground="#eee" FontWeight="Bold" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding CurrentEvent.Description}" FontSize="16" Foreground="#ccc" TextWrapping="Wrap" Margin="0,16,0,0" />
+                </StackPanel>
+
+                <ItemsControl Grid.Row="2" ItemsSource="{Binding CurrentOptions}" Margin="0,24,0,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Content="{Binding Text}" Command="{Binding DataContext.SelectOptionCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" Margin="0,8,0,0" Padding="12,8" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+        </Border>
+
+        <!-- 右侧日志 -->
+        <Border Grid.Column="2" Background="#0f3460" Padding="12">
+            <DockPanel>
+                <Button DockPanel.Dock="Bottom" Content="新游戏" Command="{Binding StartGameCommand}" Padding="8,4" />
+                <TextBlock DockPanel.Dock="Top" Text="事件日志" FontSize="16" Foreground="#eee" Margin="0,0,0,8" />
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding LogEntries}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" Foreground="#ccc" TextWrapping="Wrap" Margin="0,4" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- 命格选择遮罩 -->
+        <Border Grid.ColumnSpan="3" Background="#000000cc" Visibility="{Binding IsSelectingFate, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="选择你的命格" FontSize="32" Foreground="#eee" Margin="0,0,0,24" />
+                <ItemsControl ItemsSource="{Binding StartingFates}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Width="200" Height="160" Margin="12" Padding="16" Command="{Binding DataContext.SelectFateCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Name}" FontSize="20" FontWeight="Bold" />
+                                    <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
     </Grid>
 </Window>
